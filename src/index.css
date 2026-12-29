@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", "Century Gothic", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --color-night: #071226;
+  --color-slate-deep: #16233b;
+  --color-cyan-print: #7fdcf5;
+  --color-paper: #f4efe4;
+  --color-champagne: #e2be78;
+  --color-amber-warm: #ffb45e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 border px-5 py-3 font-sans text-xs font-medium uppercase tracking-[0.2em] transition duration-300 select-none;
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-[0.24em] text-cyan-print/80 sm:text-[11px];
+  }
+  .btn-gold {
+    @apply btn border-champagne bg-champagne text-night hover:bg-[#f2d59a] hover:shadow-[0_0_32px_rgba(226,190,120,.45)];
+  }
+  .btn-line {
+    @apply btn border-cyan-print/40 bg-night/60 text-paper backdrop-blur hover:border-cyan-print hover:bg-cyan-print/10;
+  }
+  .sheet {
+    @apply relative border border-cyan-print/25 bg-[#0a1730]/95 shadow-2xl shadow-black/60;
+  }
+}
+
+.blueprint-bg {
+  background-color: #071226;
+  background-image: radial-gradient(ellipse at 50% 40%, rgba(40, 90, 150, 0.28), transparent 65%), linear-gradient(rgba(127, 220, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 220, 245, 0.06) 1px, transparent 1px), linear-gradient(rgba(127, 220, 245, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(127, 220, 245, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+.corner-ticks::before,
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-champagne);
+  pointer-events: none;
+}
+.corner-ticks::before {
+  top: -5px;
+  left: -5px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.corner-ticks::after {
+  right: -5px;
+  bottom: -5px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s ease forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.fade-in {
+  animation: fadeIn 0.9s ease both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.shake {
+  animation: shake 0.45s;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+.spin-slow {
+  animation: spin 24s linear infinite;
+}
+.ripple {
+  animation: ripple 1.1s ease-out forwards;
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Cutscene camera moves */
+.ken-zoom {
+  animation: kenZoom 16s ease-out both;
+}
+@keyframes kenZoom {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+.ken-up {
+  animation: kenUp 13s ease-in-out both;
+}
+@keyframes kenUp {
+  from {
+    transform: scale(1.3) translateY(-11%);
+  }
+  to {
+    transform: scale(1.3) translateY(11%);
+  }
+}
+.ken-drift {
+  animation: kenDrift 16s ease-out both;
+}
+@keyframes kenDrift {
+  from {
+    transform: scale(1.14) translateX(2.5%);
+  }
+  to {
+    transform: scale(1.14) translateX(-2.5%);
+  }
+}
+.balloon {
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  from {
+    transform: translateY(20vh) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-55vh) rotate(3deg);
+  }
+  to {
+    transform: translateY(-130vh) rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-zoom,
+  .ken-up,
+  .ken-drift,
+  .spin-slow,
+  .balloon,
+  .shake {
+    animation: none;
+  }
+}
